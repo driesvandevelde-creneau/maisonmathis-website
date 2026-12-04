@@ -548,7 +548,7 @@
       var LEADS = {
         ar: "Carollers \u00b7 Santa\u2019s Grotto \u00b7 Christmas & NYE brunches \u00b7 Festive food specials",
         palm: "Jazz nights \u00b7 Festive brunches \u00b7 Sunday roasts \u00b7 New Year\u2019s Eve countdown \u00b7 Christmas takeaway",
-        emaar: "Tree lighting \u00b7 Carollers \u00b7 Santa\u2019s Grotto \u00b7 Christmas brunch \u00b7 New Year\u2019s Eve"
+        emaar: "Carollers \u00b7 Santa\u2019s Grotto \u00b7 Christmas brunch \u00b7 New Year\u2019s Eve"
       };
       document.getElementById("wwLead").textContent = LEADS[v];
       wwTabs.forEach(function (o) { o.setAttribute("aria-pressed", String(o === t)); });
