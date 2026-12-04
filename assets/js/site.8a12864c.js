@@ -66,7 +66,7 @@
     ],
     "ar-lunch": [
       "/assets/img/menu-ar-lunch-01.webp",
-      "/assets/img/menu-ar-lunch-02.webp",
+      "/assets/img/menu-ar-lunch-02-0a2544.webp",
       "/assets/img/menu-ar-lunch-03.webp",
       "/assets/img/menu-ar-lunch-04.webp",
       "/assets/img/menu-ar-lunch-05.webp",
@@ -78,11 +78,11 @@
       "/assets/img/menu-ar-lunch-11.webp",
       "/assets/img/menu-ar-lunch-12.webp",
       "/assets/img/menu-ar-lunch-13.webp",
-      "/assets/img/menu-ar-lunch-14.webp",
+      "/assets/img/menu-ar-lunch-14-7a5c3c.webp",
       "/assets/img/menu-ar-lunch-15.webp",
-      "/assets/img/menu-ar-lunch-16.webp",
+      "/assets/img/menu-ar-lunch-16-aec0f1.webp",
       "/assets/img/menu-ar-lunch-17.webp",
-      "/assets/img/menu-ar-lunch-18.webp",
+      "/assets/img/menu-ar-lunch-18-e726b8.webp",
       "/assets/img/menu-ar-lunch-19.webp",
       "/assets/img/menu-ar-lunch-20.webp"
     ],
