@@ -5,8 +5,9 @@ Pages (each has its own address, title, description and structured data)
   /                      Home
   /winter-wonderland/    Winter Wonderland
   /franchise/            Franchise (+ /franchise/thank-you/ after a form is sent)
-  /arabian-ranches/  /voco-the-palm/  /hasselt/            open restaurants
-  /dubai-south/  /al-mouj/  /pullman-jlt/                  opening soon
+  /arabian-ranches/  /voco-the-palm/  /hasselt/  /dubai-south/   open restaurants
+  /al-mouj/  /pullman-jlt/                                       opening soon
+  /fairway/              Fairway menu at Dubai South (food and drinks; one column on phones, prints as two A3 sheets)
 
 HOW TO PUBLISH ON NETLIFY
   The site is deployed from the GitHub repository (branch main). Replace the files in the repository folder with the
@@ -15,7 +16,7 @@ HOW TO PUBLISH ON NETLIFY
 
 FORMS (Netlify Forms)
   "franchise-enquiry"  the franchise form on /franchise/
-  "guest-interest"     the "Tell me when it opens" form on the home page
+  "guest-interest"     the "Tell me when it opens" form on the home page (also used for Dubai South festive enquiries)
   Both email info@creneauhospitality.com through the Netlify notification set up under Forms > Form notifications.
   If a form cannot send, the visitor sees a link to email the same address directly.
 

@@ -5,6 +5,7 @@
   var VENUES = {
     ar: { tz: "Asia/Dubai", hours: [[8, 25], [8, 25], [8, 25], [8, 25], [8, 25], [8, 25], [8, 25]] },
     palm: { tz: "Asia/Dubai", hours: [[7, 24], [7, 24], [7, 24], [7, 24], [7, 25], [7, 25], [7, 24]] },
+    emaar: { tz: "Asia/Dubai", hours: [[6, 24], [6, 24], [6, 24], [6, 24], [6, 24], [6, 25], [6, 25]] },
     hasselt: { tz: "Europe/Brussels", hours: [[9, 25], [9, 25], [9, 25], [9, 25], [9, 25], [9, 25], [9, 25]] }
   };
 
@@ -597,10 +598,12 @@
       "/assets/img/maison-mathis-hasselt-3.webp",
       "/assets/img/maison-mathis-hasselt-4.webp"
     ] },
-    emaar: { name: "Dubai South", render: true, alts: [
+    emaar: { name: "Dubai South", renders: [1, 2], alts: [
+      "The terrace at Maison Mathis Dubai South: scalloped parasols over wooden tables and green chairs, with the house sign on the facade and an olive tree",
       "Artist's render of the Maison Mathis Dubai South dining room: pendant lights, green banquettes and a patterned tiled rug",
       "Artist's render of the Maison Mathis Dubai South terrace: scalloped parasols around an olive tree, with the house sign on the facade"
     ], imgs: [
+      "/assets/img/maison-mathis-dubai-south-terrace-a2782b.webp",
       "/assets/img/maison-mathis-dubai-south-1.webp",
       "/assets/img/maison-mathis-dubai-south-2.webp"
     ] },
@@ -626,8 +629,9 @@
       var set = GALLERIES[gKey]; if (!set) return;
       gIdx = (i + set.imgs.length) % set.imgs.length;
       gImg.src = set.imgs[gIdx];
-      gImg.alt = (set.alts && set.alts[gIdx]) || ("Maison Mathis " + set.name + (set.render ? ", render " : ", photo ") + (gIdx + 1) + " of " + set.imgs.length);
-      document.getElementById("gCount").textContent = (gIdx + 1) + " / " + set.imgs.length + (set.render ? " \u00B7 artist's renders" : "");
+      var isRender = set.render || (set.renders && set.renders.indexOf(gIdx) > -1);
+      gImg.alt = (set.alts && set.alts[gIdx]) || ("Maison Mathis " + set.name + (isRender ? ", render " : ", photo ") + (gIdx + 1) + " of " + set.imgs.length);
+      document.getElementById("gCount").textContent = (gIdx + 1) + " / " + set.imgs.length + (set.render ? " \u00B7 artist's renders" : (isRender ? " \u00B7 artist's render" : ""));
       [].forEach.call(gThumbs.children, function (b, n) { b.setAttribute("aria-current", String(n === gIdx)); });
       var multi = set.imgs.length > 1;
       document.getElementById("gPrev").hidden = !multi;
@@ -640,7 +644,7 @@
       gThumbs.textContent = "";
       set.imgs.forEach(function (src, n) {
         var b = document.createElement("button"); b.type = "button";
-        b.setAttribute("aria-label", (set.render ? "Show render " : "Show photo ") + (n + 1));
+        b.setAttribute("aria-label", (set.render || (set.renders && set.renders.indexOf(n) > -1) ? "Show render " : "Show photo ") + (n + 1));
         var t = document.createElement("img"); t.src = src; t.alt = "";
         b.appendChild(t);
         b.addEventListener("click", function () { gShow(n); });
@@ -781,6 +785,9 @@
       if (ev) ev.value = a.getAttribute("data-interest-event") || "";
     });
   });
+  function interestSubject(house, event) {
+    return (house === "Dubai South" || event) ? "Enquiry - " + house + (event ? " - " + event : "") : "Tell me when it opens - " + house;
+  }
   var interestForm = document.getElementById("interestForm");
   if (interestForm) {
     var INTEREST_TO = "info@creneauhospitality.com"; /* recipient to be confirmed by the business */
@@ -791,7 +798,7 @@
       if (!HAS_FORM_HANDLER) {
         var body1 = ["Guest interest from the Maison Mathis website", "", "Name: " + val("name"), "Email: " + val("email"), "House: " + val("house"), "Event: " + (val("event") || "-")].join("\r\n");
         note.textContent = "This preview has no form handler, so your details open in your email app instead: ";
-        var fb1 = document.createElement("a"); fb1.href = "mailto:" + INTEREST_TO + "?subject=" + encodeURIComponent("Tell me when it opens - " + val("house")) + "&body=" + encodeURIComponent(body1); fb1.textContent = "send by email"; note.appendChild(fb1); note.appendChild(document.createTextNode("."));
+        var fb1 = document.createElement("a"); fb1.href = "mailto:" + INTEREST_TO + "?subject=" + encodeURIComponent(interestSubject(val("house"), val("event"))) + "&body=" + encodeURIComponent(body1); fb1.textContent = "send by email"; note.appendChild(fb1); note.appendChild(document.createTextNode("."));
         fb1.focus();
         return;
       }
@@ -805,7 +812,7 @@
         .catch(function (err) {
           btn.disabled = false;
           var body = ["Guest interest from the Maison Mathis website", "", "Name: " + val("name"), "Email: " + val("email"), "House: " + val("house"), "Event: " + (val("event") || "-")].join("\r\n");
-          var href = "mailto:" + INTEREST_TO + "?subject=" + encodeURIComponent("Tell me when it opens - " + val("house")) + "&body=" + encodeURIComponent(body);
+          var href = "mailto:" + INTEREST_TO + "?subject=" + encodeURIComponent(interestSubject(val("house"), val("event"))) + "&body=" + encodeURIComponent(body);
           note.textContent = "Sorry, that did not send. Please try again, or ";
           var fb = document.createElement("a"); fb.href = href; fb.textContent = "email us directly"; note.appendChild(fb); note.appendChild(document.createTextNode("."));
         });
@@ -813,7 +820,7 @@
   }
 
   /* ---- remember the last house a guest chose ---- */
-  var HOUSE_LABEL = { ar: "Arabian Ranches", palm: "voco The Palm", hasselt: "Hasselt" };
+  var HOUSE_LABEL = { ar: "Arabian Ranches", palm: "voco The Palm", hasselt: "Hasselt", emaar: "Dubai South" };
   document.querySelectorAll(".js-reserve").forEach(function (a) {
     a.addEventListener("click", function () { try { localStorage.setItem("mm-house", a.getAttribute("data-house")); } catch (e) {} });
   });
