@@ -7,7 +7,7 @@ Pages (each has its own address, title, description and structured data)
   /franchise/            Franchise (+ /franchise/thank-you/ after a form is sent)
   /arabian-ranches/  /voco-the-palm/  /hasselt/  /dubai-south/   open restaurants
   /al-mouj/  /pullman-jlt/                                       opening soon
-  /fairway/              Fairway menu at Dubai South (food and drinks; one column on phones, prints as two A3 sheets)
+  /fairway/privacy/  /fairway/support/  /fairway/delete-account/   Fairway privacy policy, support and account deletion
 
 HOW TO PUBLISH ON NETLIFY
   The site is deployed from the GitHub repository (branch main). Replace the files in the repository folder with the
